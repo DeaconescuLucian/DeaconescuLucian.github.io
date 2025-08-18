@@ -1,0 +1,114 @@
+body {
+  margin: 0;
+}
+
+:root {
+  --app-color: rgba(0, 255, 191, 0.1);
+  --app-font-color: #ffffff;
+  --menu-width: 290px;
+  --top-bar-height: 60px;
+}
+
+/* Layout */
+.app-container {
+  display: flex;
+  height: var(--app-height);
+  color: var(--app-font-color) !important;
+  background: var(--bg-gradient);
+  background-size: 400% 400%;
+  animation: gradientMove 120s ease-in-out infinite;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 150% 150%;
+  }
+  50% {
+    background-position: 200% 200%;
+  }
+
+  100% {
+    background-position: 150% 150%;
+  }
+}
+
+.main-content {
+  position: fixed;
+  flex: 1;
+  left: var(--menu-width);
+  width: calc(100vw - var(--menu-width));
+  top: var(--top-bar-height);
+  height: calc(var(--app-height) - var(--top-bar-height));
+  max-height: calc(var(--app-height) - var(--top-bar-height));
+  background-color: var(--app-color);
+  overflow: auto;
+  transition: all 0.3s ease;
+}
+
+.top-bar {
+  height: 60px;
+  position: fixed;
+  top: 0;
+  width: calc(100vw - var(--menu-width) - 40px);
+  left: var(--menu-width);
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 90;
+}
+
+.content-area {
+  height: calc(100% - 40px);
+}
+
+/* Element base styling */
+.element {
+  backdrop-filter: blur(10px);
+  background-color: var(--app-color);
+  color: var(--app-font-color);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  border-radius: 12px;
+}
+
+/* Specific component styles */
+.left-menu {
+  border-radius: 0px;
+  border-left: none;
+  box-shadow: none;
+  z-index: 2;
+}
+
+.top-bar {
+  border-radius: 0px;
+  border-top: none;
+  box-shadow: none;
+  z-index: 3;
+}
+
+/* Scrollbar Styling */
+
+/* Firefox Scrollbar */
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 0px;
+  }
+}
+
+* {
+  user-select: none;
+}

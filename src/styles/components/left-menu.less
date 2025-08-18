@@ -1,0 +1,142 @@
+/* Add these styles to your existing CSS */
+.left-menu {
+  width: calc(var(--menu-width) - 40px);
+  height: calc(var(--app-height) - 40px);
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  z-index: 100;
+}
+/* Collapsed menu styles */
+.left-menu.collapsed {
+  align-items: center;
+}
+
+.left-menu.hidden {
+  display: none !important;
+}
+
+.left-menu.collapsed .logo,
+.left-menu.collapsed .toggle-button {
+  justify-content: center;
+}
+
+.left-menu .logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  span {
+    margin-left: 8px;
+    font-weight: 800;
+  }
+}
+
+.left-menu.collapsed .menu-header,
+.left-menu.collapsed .menu-footer {
+  justify-content: center;
+}
+
+.left-menu.collapsed nav a {
+  justify-content: center;
+  padding: 12px;
+  border-radius: 50%;
+}
+
+.left-menu.collapsed nav span {
+  display: none;
+}
+
+.left-menu.collapsed .toggle-button span {
+  display: none;
+}
+
+/* Menu toggle button in top bar */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.menu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Menu item alignment */
+.left-menu nav a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Menu header and footer */
+.menu-header, .menu-footer {
+  display: flex;
+}
+
+.menu-footer {
+  justify-content: flex-end;
+}
+
+.toggle-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  background-color: var(--hover-color);
+}
+
+.toggle-button:hover {
+  background-color: var(--selected-color);
+}
+
+.left-menu nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.left-menu nav li {
+  margin: 15px 0;
+}
+
+.left-menu nav a {
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  color: var(--app-font-color)
+}
+
+
+
+.left-menu nav a:hover {
+  background-color: var(--hover-color);
+}
+
+.left-menu nav a.active {
+  background-color: var(--selected-color);
+}
+
